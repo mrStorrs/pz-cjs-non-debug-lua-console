@@ -1,0 +1,7 @@
+name=CJS Non-Debug Lua Console
+id=cjsNonDebugLuaConsole
+description=Exposes Project Zomboid's built-in Lua command console in normal non-debug sessions.
+poster=poster.png
+author=CJ Storrs
+modversion=1.0.0
+versionMin=42.19.0
