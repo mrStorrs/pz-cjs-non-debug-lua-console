@@ -35,7 +35,9 @@ local function closeConsole(console, consumedKey)
 	if consumedKey then
 		GameKeyboard.eatKeyPress(consumedKey)
 	end
-	console.commandLine:unfocus()
+	if console.commandLine then
+		console.commandLine:unfocus()
+	end
 	console:setVisible(false)
 	stopMonitoringConsole()
 end
@@ -43,7 +45,7 @@ end
 monitorConsole = function()
 	local console = UIManager.getDebugConsole()
 	if not console or not console:isVisible() then
-		if console and console.commandLine:isDoingTextEntry() then
+		if console and console.commandLine and console.commandLine:isDoingTextEntry() then
 			console.commandLine:unfocus()
 		end
 		stopMonitoringConsole()
@@ -58,7 +60,9 @@ end
 
 local function openConsole(console)
 	console:setVisible(true)
-	console.commandLine:focus()
+	if console.commandLine then
+		console.commandLine:focus()
+	end
 	if not Mod.isMonitoringConsole then
 		Events.OnRenderTick.Add(monitorConsole)
 		Mod.isMonitoringConsole = true
